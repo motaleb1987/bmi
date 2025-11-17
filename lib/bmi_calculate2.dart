@@ -49,8 +49,6 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
     return cm/100.0;
   }
 
-
-
   // 1 inch = 0.0254 m
   double ? inchToM(){
     final inch = double.tryParse(_inchHeightController.text.trim());
@@ -59,9 +57,6 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
 
     return inch * 0.0254;
   }
-
-
-
 
   // 1 inch = 0.0254 m
   double ? feetInchToM(){
@@ -83,8 +78,6 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
 
   }
 
-
-
   void _calculate(){
    final weight = double.tryParse(_kgWeightController.text.trim());
    if(weight == null || weight <= 0){
@@ -101,17 +94,20 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
     if(m == null || m <=0){
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Invalid Height value')));
     }
+
+
    final bmi = (kg ?? 0) / ((m ?? 0) * (m ?? 0));
    final cat =categoryResult(bmi);
+
+   print(bmi);
 
    setState(() {
      _bmiResult = bmi.toStringAsFixed(2);
      category = cat;
    });
 
-
-
   }
+
 
 
   // convert
@@ -121,9 +117,6 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
     if(bmi < 30) return "Overweight";
     return "Obese";
   }
-
-
-
 
 
   @override
@@ -240,8 +233,27 @@ class _BmiCalculateAssignmentState extends State<BmiCalculateAssignment> {
                 ),
                 onPressed: _calculate, child: Text('Calculate BMI')),
             SizedBox(height: 10,),
+            Row(
+              children: [
+                Text('BMI Result :',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(' ${_bmiResult}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    color: category =='Underweight' ? Colors.blue
+                        : category == 'Normal' ? Colors.green
+                        : category == 'Overweight' ? Colors.orange
+                        : Colors.red,
+                  ),
+                ),
+              ],
+            ),
 
-            Text('BMI Result: ', style: TextStyle(fontSize: 18)),
             SizedBox(height: 10,),
             if(category !=null)
               Row(
